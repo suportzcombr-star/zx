@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My 2025 Routine Project</title>
+	<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Botão de upload de fundo -->
+<label for="bgUpload" class="upload-btn">Wallpaper</label>
+<input type="file" id="bgUpload" accept="image/*">
+
+<div class="container">
+    <h1>My 2025 Routine Project</h1>
+    <h2 id="currentDay">Dia - 00/00/0000</h2>
+
+    <!-- Seletor de tema -->
+    <select id="themeSelector">
+        <option value="0">Tema Padrão</option>
+        <option value="1">Roxo Neon</option>
+        <option value="2">Verde Neon</option>
+        <option value="3">Azul Neon</option>
+        <option value="4">Rosa Neon</option>
+        <option value="5">Laranja Neon</option>
+        <option value="6">Amarelo Neon</option>
+        <option value="7">Ciano Neon</option>
+        <option value="8">Magenta Neon</option>
+        <option value="9">Verde Limão</option>
+        <option value="10">Roxo Claro</option>
+        <option value="11">Azul Claro</option>
+        <option value="12">Rosa Claro</option>
+        <option value="13">Laranja Claro</option>
+        <option value="14">Amarelo Claro</option>
+        <option value="15">Ciano Claro</option>
+        <option value="16">Magenta Claro</option>
+        <option value="17">Verde Água</option>
+        <option value="18">Roxo Escuro</option>
+        <option value="19">Cinza Neon</option>
+    </select>
+
+    <!-- Rotina durante a semana -->
+    <div class="day" id="weekdayRoutine">
+        <h2>Segunda a Sexta</h2>
+        <div class="cards" id="weekdayCards"></div>
+    </div>
+
+    <!-- Rotina fim de semana -->
+    <div class="day" id="weekendRoutine">
+        <h2>Sábado e Domingo</h2>
+        <div class="cards" id="weekendCards"></div>
+    </div>
+
+</div>
+
+<!-- Botão de Adicionar Card -->
+<button id="addCardBtn">+</button>
+
+<!-- Pop-up para Adicionar Card -->
+<div id="addCardPopup" class="popup-overlay" style="display: none;">
+    <div class="popup-content">
+        <h3>Adicionar Nova Tarefa</h3>
+        <label for="newCardTime">Horário (Ex: 08:00 - 09:00):</label>
+        <input type="text" id="newCardTime" placeholder="Horário">
+        
+        <label for="newCardTask">Tarefa:</label>
+        <input type="text" id="newCardTask" placeholder="Descrição da Tarefa">
+
+        <label>Aplicar a:</label>
+        <div class="radio-group">
+            <input type="radio" id="applyWeekday" name="applyTo" value="weekday" checked>
+            <label for="applyWeekday">Dias de Semana</label>
+            <input type="radio" id="applyWeekend" name="applyTo" value="weekend">
+            <label for="applyWeekend">Fim de Semana</label>
+        </div>
+
+        <div class="popup-actions">
+            <button id="saveNewCardBtn">Salvar</button>
+            <button id="cancelNewCardBtn">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+	<script src="funcion.js"></script>
+	<script>
+	    if ('serviceWorker' in navigator) {
+	        window.addEventListener('load', function() {
+	            navigator.serviceWorker.register('/service-worker.js').then(function(registration) {
+	                console.log('ServiceWorker registration successful with scope: ', registration.scope);
+	            }, function(err) {
+	                console.log('ServiceWorker registration failed: ', err);
+	            });
+	        });
+	    }
+	</script>
+</body>
+</html>
